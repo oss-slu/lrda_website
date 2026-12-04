@@ -1,0 +1,119 @@
+{
+  "assessment_date": "2026-12-03",
+  "timezone": "America/Chicago",
+  "requested_ref": "65261b4859e4447fd23179d181934894feff0e65",
+  "source_sha": "65261b4859e4447fd23179d181934894feff0e65",
+  "source_committer_time": "2026-11-22T19:13:24-06:00",
+  "checkout_head_sha": "1540aae7d6f78c4b9f43d52262b0d289bc16d9c9",
+  "is_shallow_repository": false,
+  "recent_start_inclusive": "2026-09-05T00:00:00-05:00",
+  "last_30_start_inclusive": "2026-11-04T00:00:00-06:00",
+  "cutoff_exclusive": "2026-12-04T00:00:00-06:00",
+  "method": {
+    "scope": "All commits reachable from the analyzed source SHA, filtered by committer timestamp",
+    "command": "git log <source_sha> --format=%H%x09%ct%x09%an%x09%P",
+    "merge_definition": "Two or more parents; excluded from author activity counts",
+    "bot_definition": "Case-insensitive [bot] in author name, or a listed conventional name",
+    "conventional_bot_names": ["dependabot", "dependabot-preview", "github-actions", "web-flow"],
+    "identity_normalization": "None; author-name strings are not unique people"
+  },
+  "all_history_through_cutoff": {
+    "all_commits": 1451,
+    "merge_commits": 294,
+    "nonmerge_commits": 1157,
+    "human_name_nonmerge_commits": 1147,
+    "bot_nonmerge_commits": 10,
+    "human_author_name_string_count": 28,
+    "human_author_name_strings": {
+      "Adam Park": 1,
+      "Andres Castellanos Carrillo": 14,
+      "Esbeyda Lopez": 7,
+      "GGlencoe": 19,
+      "Izak Robles": 163,
+      "Jacob Maynard": 217,
+      "Josh Hogan": 76,
+      "MATHEW-SHERENI": 8,
+      "Nolencc": 1,
+      "Nolencc24": 11,
+      "Prabhnoor Singh": 2,
+      "Puneet Sontha": 15,
+      "Sam Sheppard": 16,
+      "Sean": 7,
+      "Stuart Ray": 2,
+      "Stuartwastaken": 230,
+      "Welding Torch": 1,
+      "Yash Bhatia": 100,
+      "Yash Kamal Bhatia": 77,
+      "Zanxiang Wang": 24,
+      "amychen108": 59,
+      "esbeydalopez": 2,
+      "jwang-101": 44,
+      "kee": 3,
+      "mhashir-code": 12,
+      "park353": 1,
+      "yash": 24,
+      "yashb196": 11
+    },
+    "bot_author_name_strings": {
+      "dependabot[bot]": 10
+    },
+    "bot_share_of_nonmerge_percent": 0.86,
+    "earliest_committer_time": "2023-07-15T13:51:24-05:00",
+    "latest_committer_time": "2026-11-22T19:13:24-06:00"
+  },
+  "recent_90_calendar_days": {
+    "all_commits": 99,
+    "merge_commits": 36,
+    "nonmerge_commits": 63,
+    "human_name_nonmerge_commits": 54,
+    "bot_nonmerge_commits": 9,
+    "human_author_name_string_count": 8,
+    "human_author_name_strings": {
+      "GGlencoe": 19,
+      "Jacob Maynard": 5,
+      "MATHEW-SHERENI": 6,
+      "Nolencc": 1,
+      "Nolencc24": 11,
+      "Prabhnoor Singh": 2,
+      "Sean": 7,
+      "kee": 3
+    },
+    "bot_author_name_strings": {
+      "dependabot[bot]": 9
+    },
+    "bot_share_of_nonmerge_percent": 14.29,
+    "earliest_committer_time": "2026-09-09T01:22:15-05:00",
+    "latest_committer_time": "2026-11-22T19:13:24-06:00"
+  },
+  "recent_30_calendar_days": {
+    "all_commits": 27,
+    "merge_commits": 9,
+    "nonmerge_commits": 18,
+    "human_name_nonmerge_commits": 16,
+    "bot_nonmerge_commits": 2,
+    "human_author_name_string_count": 4,
+    "human_author_name_strings": {
+      "GGlencoe": 8,
+      "MATHEW-SHERENI": 1,
+      "Prabhnoor Singh": 2,
+      "Sean": 5
+    },
+    "bot_author_name_strings": {
+      "dependabot[bot]": 2
+    },
+    "bot_share_of_nonmerge_percent": 11.11,
+    "earliest_committer_time": "2026-11-05T13:38:16-06:00",
+    "latest_committer_time": "2026-11-22T19:13:24-06:00"
+  },
+  "commits_excluded_after_cutoff": 0,
+  "live_response_metrics": null,
+  "warnings": [
+    "Aliases can represent the same person; do not label author-name counts as unique contributors.",
+    "Name-based bot filtering does not verify human authorship or whether a contribution was AI-assisted.",
+    "The analyzed ref may differ from the checkout HEAD. No fetch or remote-state verification is performed by this script.",
+    "Commits are not PRs, reviews, issue responses, membership, or measures of community inclusion.",
+    "No live response or merge-duration metrics are computed by this script; GitHub timestamps are required.",
+    "Dates refer to committer times, which can differ from author times or original contribution dates.",
+    "The recent period covers 90 Chicago calendar dates; daylight-saving transitions affect elapsed hours."
+  ]
+}

@@ -1,0 +1,693 @@
+{
+  "filename": "Community_Strategy",
+  "title": "Community Strategy",
+  "subtitle": "Where’s Religion? | OSS-SLU",
+  "project_brand": "Where’s Religion? / OSS-SLU",
+  "date": "December 3, 2026",
+  "author": "PREPARE BY MATHEW for OSS-SLU",
+  "revision": "Version 1.0 • Web 65261b4 / Mobile f4484bc",
+  "pages": [
+    {
+      "kicker": "01 / STRATEGIC FOUNDATION",
+      "title": "One community supporting two active channels",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Executive Summary"
+        },
+        {
+          "type": "p",
+          "text": "Where’s Religion? connects researchers, students, instructors and public audiences through multimedia records of lived religion. Its software community maintains a web application, mobile application and shared API. Community work must connect scholarly practice with reliable software and preserve capability when student teams change."
+        },
+        {
+          "type": "p",
+          "text": "The strategy is to support a small, capable maintainer group, welcome useful non-code contributions and coordinate changes across both active release channels. Existing contribution guides, design artifacts, code ownership and observed reviews provide a foundation. Differences between the repositories’ guidance, concentrated merge activity and unverified operational coverage create handoff risks. [C1–C4]"
+        },
+        {
+          "type": "h2",
+          "text": "Community Vision • Vision Statement"
+        },
+        {
+          "type": "p",
+          "text": "Within one to two years, researchers and successive OSS-SLU maintainers can improve web and mobile together through clear participation paths, responsible review and shared operational knowledge."
+        },
+        {
+          "type": "h2",
+          "text": "Community Goals"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Establish two consenting maintainers with cross-client knowledge and named backup coverage.",
+            "Support two useful first contributions within 90 days, including one non-code contribution.",
+            "Target substantive human replies within three working days using five shared support hours weekly."
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Document status",
+          "text": "December 3, 2026 • Version 1.0. Web source 65261b4; mobile source f4484bc. The requester confirmed web and mobile as equally active channels. Proposed owners and targets require acceptance; this is not evidence of a new stakeholder sign-off."
+        }
+      ]
+    },
+    {
+      "kicker": "02 / COMMUNITY UNDERSTANDING",
+      "title": "Invite people through meaningful contributions",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Target Community Members • Contributor Personas"
+        },
+        {
+          "type": "p",
+          "text": "These role-based personas guide support; they are not newly interviewed individuals. The research community and software-contributor community overlap, but each needs appropriate participation routes. [C1, C2]"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "First-time student contributor: seeks practical learning and scholarly impact. Needs a small task, synthetic examples and a mentor. Barriers include a monorepo, native tooling and unfamiliar review. Offer one scoped issue and an optional orientation.",
+            "Experienced or returning developer: wants meaningful work with clear constraints. Needs current API contracts, tests and release instructions. Offer an architecture walkthrough, regression work and shadow review before ownership.",
+            "Documentation, design or accessibility contributor: brings writing, usability or device-testing experience. Needs a task without privileged accounts or research data. Provide synthetic notes, screenshots and a named reviewer."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "User Personas"
+        },
+        {
+          "type": "p",
+          "text": "Field researchers need confidence that work is saved and shared appropriately. Students and instructors need understandable submission and feedback boundaries. Public readers need accessible exploration. Invite their optional observations through a project liaison; GitHub participation should not be required. People represented in research records should not be recruited or exposed simply to meet community-growth targets."
+        },
+        {
+          "type": "h2",
+          "text": "Success Metrics"
+        },
+        {
+          "type": "table",
+          "headers": ["Current evidence", "Proposed 90-day outcome"],
+          "rows": [
+            [
+              "Both repositories list the same Fall team; actual permissions and coverage unverified.",
+              "Two consenting stewards can review a cross-client change and lead a release rehearsal."
+            ],
+            [
+              "Newcomer completion and retention baselines unavailable.",
+              "Two first contributions, at least one non-code; both participants offered a second task."
+            ],
+            [
+              "Six recently merged PRs sampled; no complete response population.",
+              "At least 90% of requests receive substantive human replies within three working days."
+            ]
+          ],
+          "widths": [0.49, 0.51]
+        },
+        {
+          "type": "p",
+          "text": "Increase capability through mentoring, recognition and gradual responsibility. The Open Source Way informs these practices; it is a public reference rather than a claimed course reading. A useful small group can support the product better than unsupported recruitment. [C11]"
+        }
+      ]
+    },
+    {
+      "kicker": "03 / COMMUNITY HEALTH",
+      "title": "Measure activity without inventing a membership census",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Community Health Assessment • Current State"
+        },
+        {
+          "type": "p",
+          "text": "Counts use commits reachable from the verified November 22 source revisions, filtered by committer time through December 3 in Chicago. Merge commits are excluded from author activity. Bot-name filtering and unresolved aliases do not identify unique people; repository counts must not be added into a combined contributor population. [C3]"
+        },
+        {
+          "type": "table",
+          "headers": ["Repository / period", "Non-bot / bot nonmerge", "Non-bot name strings"],
+          "rows": [
+            ["Web • all reachable history", "1,147 / 10", "28"],
+            ["Mobile • all reachable history", "969 / 2", "26"],
+            ["Web • Sep 5–Dec 3", "54 / 9", "8"],
+            ["Mobile • Sep 5–Dec 3", "25 / 0", "6"],
+            ["Web • Nov 4–Dec 3", "16 / 2", "4"],
+            ["Mobile • Nov 4–Dec 3", "10 / 0", "3"]
+          ],
+          "widths": [0.38, 0.34, 0.28]
+        },
+        {
+          "type": "p",
+          "text": "The 30-day counts describe active author-name strings, not verified active individuals. Current users, course cohorts, public readers, downloads, forum membership and community sentiment were not established. Engagement is visible through documentation, client-facing updates, Android corrections, coverage work and auth-version alignment. That is evidence of participation, not measured adoption. [C2–C5]"
+        },
+        {
+          "type": "h2",
+          "text": "Strengths"
+        },
+        {
+          "type": "p",
+          "text": "Both repositories recognize the Fall team and identify code owners. The web repository supplies contribution guidance, a conduct policy, issue/PR templates and extensive technical documentation. Mobile includes native tests and design artifacts. The live sample shows maintainer and peer responses. [C1, C4, C7]"
+        },
+        {
+          "type": "h2",
+          "text": "Opportunities for Improvement"
+        },
+        {
+          "type": "p",
+          "text": "Reconcile cross-client instructions, distribute release knowledge and measure unanswered requests and onboarding exits. All six sampled merges came from Mathew; two mobile first responses came from a peer. This is a bounded concentration signal, not a complete review census. Friendly comments or low merge times cannot establish community sentiment. [C4]"
+        }
+      ]
+    },
+    {
+      "kicker": "04 / CONTRIBUTOR EXPERIENCE",
+      "title": "Make the next step clear",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Contributor Journey • Discovery"
+        },
+        {
+          "type": "p",
+          "text": "Likely discovery routes include the public project website, OSS-SLU, classroom use and GitHub. Current channel reach and conversion were not measured. Link a concise contribution landing page from both READMEs, distinguishing research participation, user support and software work. Promote a small number of supported tasks before broad recruitment. [C1, C2]"
+        },
+        {
+          "type": "h2",
+          "text": "First Impression"
+        },
+        {
+          "type": "p",
+          "text": "Both READMEs name the product owner and sibling repository. Web setup and documentation are extensive, and recent changes add stack explanations and Windows steps. Some instructions still name an earlier team lead or describe checks differently from current CI. Mobile has setup and design guidance but no standalone CONTRIBUTING or conduct document in the reviewed snapshot. Provide a shared entry path with channel-specific prerequisites. [C1, C2, C7]"
+        },
+        {
+          "type": "h2",
+          "text": "First Contribution"
+        },
+        {
+          "type": "p",
+          "text": "The available good-first-issue count is unverified. Web bug/feature templates and a PR checklist exist; mobile lacks equivalent templates in the snapshot. Assess full-stack and native setup as moderate to hard until an observed newcomer rehearsal provides evidence."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Curate three mentored tasks: repair one documentation conflict; check a synthetic capture/review journey for accessibility; add a focused API/client-contract regression with explicit expected behavior.",
+            "Specify purpose, files, acceptance criteria, checks, mentor and realistic scope. Let people ask asynchronously or submit a non-code observation without production access.",
+            "Respond within three working days with a concrete next step. Split oversized tasks collaboratively and agree check-ins before reassigning inactive work."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Ongoing Engagement"
+        },
+        {
+          "type": "p",
+          "text": "Offer a second task matched to the contributor’s interests, then shadow review, scoped ownership and release rehearsal. Thank people with consent and count writing, testing, mentoring and domain expertise. Publish asynchronous summaries so time zones, equipment, disability or work schedules do not determine access to decisions."
+        }
+      ]
+    },
+    {
+      "kicker": "05 / ENGAGEMENT INFRASTRUCTURE",
+      "title": "Use a few channels consistently",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Community Engagement Tactics • Communication Channels"
+        },
+        {
+          "type": "table",
+          "headers": ["Channel", "Purpose and proposed response goal", "Owner"],
+          "rows": [
+            [
+              "GitHub issues / PRs",
+              "Technical questions, bugs, proposals and review; substantive human reply within three working days.",
+              "Weekly triage lead and backup."
+            ],
+            [
+              "Existing OSS-SLU team channel",
+              "Coordination and brief help; next scheduled working day. Record durable decisions in an issue or decision log. Access/monitoring requires confirmation.",
+              "Maintainer pair."
+            ],
+            [
+              "Agreed product-owner / research contact",
+              "Private workflow feedback, research-context questions and acceptance; acknowledge within three working days or agreed window.",
+              "Mathew as proposed liaison until successor accepts."
+            ]
+          ],
+          "widths": [0.23, 0.53, 0.24]
+        },
+        {
+          "type": "p",
+          "text": "Working days mean Monday–Friday excluding announced breaks. Publish coverage gaps and distinguish development support from urgent operational or research concerns. A current public support schedule and recurring community call were not verified. Add no new forum or chat service without demand, a moderator and a sustainable response plan."
+        },
+        {
+          "type": "h2",
+          "text": "Content and Outreach • Documentation"
+        },
+        {
+          "type": "p",
+          "text": "Prioritize one contribution entry point, a web/mobile capability matrix, synthetic note examples, current checks and an integration-owner map. Review links monthly and update user guidance when behavior changes. Release notes should explain the resulting user behavior, limitations and any action required."
+        },
+        {
+          "type": "h2",
+          "text": "Blog / Social Media"
+        },
+        {
+          "type": "p",
+          "text": "Propose one approved monthly update through existing project or OSS-SLU channels: a supported workflow improvement, a useful first task or a contributor story. Obtain consent before naming contributors or showing research material. Posting and audience growth are future actions, not completed engagement."
+        },
+        {
+          "type": "h2",
+          "text": "Events and Presentations"
+        },
+        {
+          "type": "p",
+          "text": "Hold one product demonstration per sprint with both channels represented and an optional monthly 30-minute onboarding session. Provide an asynchronous recap. Use the handoff presentation to demonstrate cross-client acceptance and unresolved decisions."
+        },
+        {
+          "type": "h2",
+          "text": "Recognition and Rewards"
+        },
+        {
+          "type": "p",
+          "text": "Credit code, documentation, design, accessibility, device testing and scholarly feedback with permission. Offer responsibility after readiness and explicit consent. No payment or swag budget is assumed, and commit rankings are not a recognition system."
+        }
+      ]
+    },
+    {
+      "kicker": "06 / GOVERNANCE AND SAFETY",
+      "title": "Separate product authority from community stewardship",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Governance and Decision-Making • Current Model"
+        },
+        {
+          "type": "p",
+          "text": "The READMEs name Adam Park as product owner. CONTRIBUTORS lists Mathew Shereni as Tech Lead, with Nolen Cowans, Garrett Glencoe and Sean Kee as developers. Each CODEOWNERS file lists three handles, including Mathew and earlier contributors. These files do not establish present access, branch protection or an accepted succession plan. [C1]"
+        },
+        {
+          "type": "h2",
+          "text": "Roles and Responsibilities"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Product owner and research stakeholders: confirm scholarly priorities, publication/review expectations and user acceptance. Their role is distinct from approving code or operating infrastructure.",
+            "Maintainers: proposed Mathew and one consenting successor/backup; coordinate reviews, triage, releases and private incident escalation. OSS-SLU supports continuity subject to confirmed contacts.",
+            "Core contributors: demonstrate useful changes, constructive review and understanding of research-data boundaries before receiving scoped permissions. Contributors and users may participate without production access or coding obligations."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Evolution Plan"
+        },
+        {
+          "type": "p",
+          "text": "Propose one independent approval for ordinary changes. Shared API, identity, publication, media and data-migration work also needs a short decision record, evidence from both channels and operational acceptance where relevant. Seek specialist review when risk exceeds the pair’s expertise. Document urgent exceptions and follow-up. Product “communities” in the proposed application design do not define OSS governance."
+        },
+        {
+          "type": "h2",
+          "text": "Code of Conduct and Moderation • Code of Conduct"
+        },
+        {
+          "type": "p",
+          "text": "Web publishes Contributor Covenant 1.4 at lrda_website/CODE_OF_CONDUCT.md and names research.computing@slu.edu for confidential reports. Monitoring and backup coverage were not verified. Mobile has no separate policy file; explicitly link and confirm a shared policy before wider recruitment. [C1]"
+        },
+        {
+          "type": "h2",
+          "text": "Moderation Guidelines"
+        },
+        {
+          "type": "p",
+          "text": "Remove spam using actual permissions and record reasons. Receive conduct concerns privately; propose acknowledgement within two working days and proportionate action. A reported maintainer recuses, with a second contact handling review and appeals. Preserve essential evidence privately and communicate outcomes without exposing reports. Establish a separate verified vulnerability-reporting route rather than treating ordinary issues as confidential."
+        }
+      ]
+    },
+    {
+      "kicker": "07 / ONBOARDING AND DOCUMENTATION",
+      "title": "Provide a tested path for both clients",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Onboarding and Documentation • Contributor Documentation"
+        },
+        {
+          "type": "table",
+          "headers": ["Resource", "Observed status and next action"],
+          "rows": [
+            [
+              "Project description / setup",
+              "Both READMEs present; consolidate the shared API context and channel-specific requirements."
+            ],
+            [
+              "Contribution and style guidance",
+              "Web CONTRIBUTING and docs present; mobile needs a shared-policy link and native-specific contribution path."
+            ],
+            [
+              "Architecture / API guidance",
+              "Both design packets exist; distinguish intended changes from implemented behavior and correct stale mobile retirement language."
+            ],
+            [
+              "Testing guide",
+              "Extensive web guidance and mobile Jest/Maestro instructions exist; reconcile commands with current CI."
+            ],
+            [
+              "Release / recovery guide",
+              "Deployment and build configurations exist; independent operational acceptance and recovery rehearsal remain unverified."
+            ]
+          ],
+          "widths": [0.29, 0.71]
+        },
+        {
+          "type": "h2",
+          "text": "Issue and PR Templates"
+        },
+        {
+          "type": "p",
+          "text": "Current web templates request bug context, user stories, acceptance criteria and checks. Its PR checklist covers lint/unit results, local testing, secrets and generated route-tree changes. Mobile has no equivalent templates in the reviewed snapshot. Add channel/version and shared-API impact fields, using one small checklist with native-specific additions. [C1]"
+        },
+        {
+          "type": "h2",
+          "text": "Onboarding Resources"
+        },
+        {
+          "type": "p",
+          "text": "A maintained video, office-hour schedule and formal mentor program were not verified. Propose a text-first synthetic walkthrough, optional captioned recording and a help slot only when a mentor is available. A browser-only contributor should have useful work without building a native app."
+        },
+        {
+          "type": "h2",
+          "text": "Minimum Successful Rehearsal"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Use approved synthetic configuration and no real research records. Record elapsed setup time, blockers and platform requirements rather than claiming a five-minute setup result.",
+            "For web, run pnpm test:unit and the separate API command pnpm --filter @lrda/api test:run with its test database; run pnpm typecheck and pnpm lint as appropriate. Record failures and environment.",
+            "For mobile, run pnpm test --runInBand and pnpm exec tsc --noEmit; rehearse relevant native flows on a development build. Maestro/browser end-to-end coverage must be recorded separately."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Web CI currently collects web/API coverage on Node 24; Playwright end-to-end is explicitly omitted. Mobile CI uses Node 22, typecheck and Jest. Configuration and source tests do not establish a successful current run. [C7]"
+        }
+      ]
+    },
+    {
+      "kicker": "08 / STRATEGIC EXECUTION",
+      "title": "Build a rhythm that outlasts the cohort",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Community Building Activities • Regular Rhythms"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Weekly triage: 30 minutes, rotating between two maintainers; respond, assign reviewers, inspect aging requests and hand over unresolved items.",
+            "Sprint demonstration: 30 minutes every two weeks with the product liaison; show the same synthetic note across web and mobile and record decisions.",
+            "Monthly onboarding and health review: optional 30-minute help slot plus an asynchronous path; inspect setup barriers, review coverage and workload."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Special Events"
+        },
+        {
+          "type": "p",
+          "text": "Plan an end-of-cohort cross-client handoff demonstration with incoming maintainers and product stakeholders. A small contribution workshop in days 31–60 is conditional on three supported tasks and mentors. No conference, public launch or recruitment campaign is claimed as completed."
+        },
+        {
+          "type": "h2",
+          "text": "90-Day Action Plan"
+        },
+        {
+          "type": "table",
+          "headers": ["Window", "Actions and proposed owner", "Completion evidence"],
+          "rows": [
+            [
+              "Days 1–14",
+              "Mathew confirms successor, liaison and reporting contacts; developers, subject to consent, reconcile guides and curate starter tasks.",
+              "Accepted owners; current links; three mentored issues."
+            ],
+            [
+              "Days 15–30",
+              "Maintainer pair records the shared contract, checks and release checklist; product liaison holds a synthetic review session.",
+              "Both channels represented; dated decisions; setup blockers recorded."
+            ],
+            [
+              "Days 31–60",
+              "Mentors support two first contributions, one non-code; invite return participation and collect optional feedback.",
+              "Completed useful artifacts and voluntary observations."
+            ],
+            [
+              "Days 61–90",
+              "Incoming pair leads cross-client release/recovery rehearsal and reviews capacity with OSS-SLU.",
+              "Observed evidence, updated risks and next-quarter owners."
+            ]
+          ],
+          "widths": [0.19, 0.51, 0.3]
+        },
+        {
+          "type": "p",
+          "text": "Day 1 is acceptance of this plan. Dates depend on incoming-team and stakeholder availability. These activities support the Product Strategy’s trustworthy capture, intentional sharing and coordinated web/mobile releases. If fewer than two stewards can cover the next two weeks, reduce outreach, publish response windows and request continuity support."
+        }
+      ]
+    },
+    {
+      "kicker": "09 / SUSTAINABILITY AND HANDOFF",
+      "title": "Transfer capability and accountable access",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Sustainability and Handoff • Long-term Maintenance"
+        },
+        {
+          "type": "p",
+          "text": "Maintain one coordinated product community with two active channels and shared backend ownership. A web-only operational assumption cannot silently retire mobile; the requester explicitly confirmed equal channel status. Confirm which people own domains, hosting, store/build accounts, data, backups and incidents. Existing configurations do not establish those commitments."
+        },
+        {
+          "type": "h2",
+          "text": "Succession Planning"
+        },
+        {
+          "type": "p",
+          "text": "Purpose, source design, ownership files and web documentation exist. Shared support coverage, current contacts and independent release rehearsal remain incomplete or unverified. Successors need to understand note visibility/review, media dependencies, auth/session differences, client/API compatibility and rollback. Readiness means explaining the risks, reviewing a change and leading a supervised synthetic rehearsal."
+        },
+        {
+          "type": "h2",
+          "text": "Handoff Plan"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Record both source SHAs, API/schema version, web deployment and mobile build identifiers. Reconcile diagrams and plans, including contradictory media/mobile scope, with accepted decisions.",
+            "Inventory repository, CI, hosting, database, storage, maps, identity and mobile-distribution access. Transfer through approved private channels; verify successor access and retire obsolete access without copying values into documents.",
+            "Demonstrate synthetic capture, save/reload, review, publication and guest visibility from both clients. Record executed, failed and skipped checks; do not infer readiness from merged PRs.",
+            "Restore an isolated database/media sample and rehearse actual web rollback plus a mobile release decision. Verify which changes need a native build and which may use an accepted update process.",
+            "Incoming maintainers lead the final session and next triage rotation. Record product-owner and operational acceptance, unresolved questions and capacity gaps."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Resource Requirements • Time Commitment"
+        },
+        {
+          "type": "p",
+          "text": "Propose five shared weekly support hours: 2.5 for requests/reviews, one for triage/mentoring, one for documentation/content and 0.5 for measurement/liaison work. Feature development, device builds and urgent incidents require separate commitments."
+        },
+        {
+          "type": "h2",
+          "text": "Tools and Services"
+        },
+        {
+          "type": "p",
+          "text": "Use existing GitHub and approved communication tools. Hosting, maps, database, media and mobile build/distribution services may incur costs; no budget was verified. Assign owners for billing, access continuity and spending authority."
+        }
+      ]
+    },
+    {
+      "kicker": "10 / MEASUREMENT AND ITERATION",
+      "title": "Use evidence to change the plan",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Risks and Mitigation"
+        },
+        {
+          "type": "p",
+          "text": "Ratings below are qualitative planning judgments, not measured incident rates."
+        },
+        {
+          "type": "table",
+          "headers": ["Risk • impact / probability", "Mitigation and decision trigger"],
+          "rows": [
+            [
+              "Maintainer or reviewer loss • High / High",
+              "Confirm two stewards and a backup. Below two available people, reduce recruitment and request OSS-SLU support."
+            ],
+            [
+              "Support overload • High / Medium",
+              "Limit active mentored tasks to three. More than 10% overdue at two consecutive health reviews triggers reduced outreach or simpler scope."
+            ],
+            [
+              "Cross-client drift • High / High",
+              "Link shared-contract changes and require evidence from both channels; unresolved incompatibility blocks the affected rollout."
+            ],
+            [
+              "Research-data exposure • High / Medium",
+              "Use synthetic examples, private reporting and deliberate access. Escalate credible concerns to accountable product/operational owners."
+            ],
+            [
+              "Onboarding abandonment • Medium / Medium",
+              "Observe setup and offer non-code paths. Two newcomers hitting the same blocker triggers a guidance repair before more invitations."
+            ]
+          ],
+          "widths": [0.34, 0.66]
+        },
+        {
+          "type": "h2",
+          "text": "Measurement and Iteration • How We Will Track Progress"
+        },
+        {
+          "type": "p",
+          "text": "Weekly, record human requests, first substantive other-human replies, unanswered work, task stage and reviewer workload. Separate creation-to-response from creation-to-merge. Exclude bots and author self-replies, retain missing responses as pending and distinguish peer replies from maintainer replies. CHAOSS informs this definition. Publish counts and sample limits with any median. [C10]"
+        },
+        {
+          "type": "p",
+          "text": "Monthly, review first-task completion, second contributions within 30 days, setup blockers, reviewer coverage and optional feedback. Announce working days and breaks before calculating the three-working-day target. Count non-code work, avoid demographic inference and do not rank individuals. Measure product usage separately through an agreed operational process."
+        },
+        {
+          "type": "p",
+          "text": "By day 30, ask two willing newcomers and one research/classroom representative about friction. These are proposed conversations, not completed discovery. Record decisions, owners and review dates. Review this strategy monthly and at handoff."
+        },
+        {
+          "type": "h2",
+          "text": "Retrospective Questions"
+        },
+        {
+          "type": "p",
+          "text": "Are relevant people finding useful roles? Are first contributions easier? Do users and contributors feel heard, and what evidence supports that? Are replies timely? What should continue, improve or stop? Does community effort strengthen both release channels?"
+        }
+      ]
+    },
+    {
+      "kicker": "11 / APPENDIX",
+      "title": "Feedback and comparative community analysis",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Community Member Feedback"
+        },
+        {
+          "type": "p",
+          "text": "The historical Team Metric Report DPG describes client-requested public-page changes, resources, web/mobile authentication work and device-layout corrections. Web repository merges rose from zero to eleven between the reported October windows; mobile rose from two to three. These are provisional historical integration counts with different work types, not evidence of proportional effort or user satisfaction. [C5]"
+        },
+        {
+          "type": "p",
+          "text": "Recent source history and the bounded PR sample show README/Windows guidance, issue and PR templates, web/API coverage, native auth-version alignment and Android usability fixes. Those are concrete improvements to contribution and user experience. Review records are narrower evidence than a community-wide survey. [C2–C4, C7]"
+        },
+        {
+          "type": "p",
+          "text": "No separate earlier Community Strategy draft, its review comments, current sentiment survey or completed Community Building Checkpoint reflection was supplied for this project. Architecture and contribution artifacts are relevant community work, but creating them alone does not prove adoption or successful onboarding. Assigned reading and guest-speaker notes were unavailable; public community-management references inform this synthesis."
+        },
+        {
+          "type": "h2",
+          "text": "Competitive Community Analysis"
+        },
+        {
+          "type": "p",
+          "text": "Omeka S is an adjacent scholarly/digital-collections project. Its official site provides user-forum and GitHub entry points. Adapt that distinction into a plain user-feedback route and a technical contribution route, without assuming its community scale or staffing applies here. No comparative response-time or membership study was conducted. [C12]"
+        },
+        {
+          "type": "p",
+          "text": "The Open Source Way provides a practice benchmark for deliberate onboarding, recognition and leadership continuity. Apply these through text-first help, consented credit for non-code work and successor rehearsals. This reference does not establish that the project has already achieved inclusion. [C11]"
+        },
+        {
+          "type": "callout",
+          "title": "Terminology",
+          "text": "The application’s proposed “communities” feature governs note membership and review. This Community Strategy governs participation, maintenance and stewardship of the open source project. Keep their roles, metrics and decision processes separate."
+        }
+      ]
+    },
+    {
+      "kicker": "12 / APPENDIX",
+      "title": "Community decisions and project evidence",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Community Decision Log • Proposed December 3, 2026"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "C-D1: Coordinate web and mobile as equally active channels. The requester’s confirmed direction overrides retirement language in a web media plan; reconcile that plan with the product owner.",
+            "C-D2: Develop a consenting maintainer pair before broad recruitment. The observed merge sample is concentrated and cohort turnover makes shared capability essential.",
+            "C-D3: Keep existing channels with a three-working-day target within five shared support hours. Review after 30 days of complete response and workload data.",
+            "C-D4: Offer synthetic, non-code first tasks and gradual responsibility. Participation must not require privileged research data or native hardware.",
+            "C-D5: Require cross-client acceptance and an observed handoff. A merged PR, coverage threshold or configured build job is not a successful user journey."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Evidence Register • Project and Measurement Sources"
+        },
+        {
+          "type": "p",
+          "text": "Web paths use revision 65261b4859e4447fd23179d181934894feff0e65; mobile paths use f4484bc1a932110e20a73df9cf9e42627010d027. Both are November 22, 2026 Chicago revisions. Evidence was reviewed December 3; proposed commitments await owner acceptance."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "[C1] Both repositories: README.md, CONTRIBUTORS.md and CODEOWNERS. Web: CONTRIBUTING.md, CODE_OF_CONDUCT.md and .github/ISSUE_TEMPLATE/ plus pull_request_template.md. Roster, responsibilities and contribution/reporting infrastructure.",
+            "[C2] Web packages/docs/guide/introduction.md; packages/docs/contributing/{getting-started,testing,pull-requests}.md; mobile README.md, CLAUDE.md and docs/design/README.md. Setup and conflicting guidance.",
+            "[C3] source/measure_repository.py and repository_metrics_{web,mobile}.json. Explicit source refs, committer-time filtering and bot/alias limitations are retained; no unique-person census.",
+            "[C4] source/live_pr_sample_{web,mobile}.json. Three recently created merged non-Dependabot PRs per repository; exact timestamps, URLs and limits retained. Summary on page 13.",
+            "[C5] Supplied Team Metric Report DPG, November 2, 2026: UTC October 6–19 comparison and October 20–November 2 provisional window. PR throughput and merge lead time are historical reported metrics."
+          ]
+        }
+      ]
+    },
+    {
+      "kicker": "13 / APPENDIX",
+      "title": "Response evidence, public references and limits",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Live PR Sample • Collection and Interpretation"
+        },
+        {
+          "type": "table",
+          "headers": ["PR • created (Chicago)", "First other-human reply", "Creation to merge"],
+          "rows": [
+            ["Web #407 • Nov 22", "5h 32m 21s", "5h 32m 30s"],
+            ["Web #406 • Nov 22", "6h 01m 11s", "6h 01m 36s"],
+            ["Web #405 • Nov 19", "4h 36m 23s", "71h 15m 24s"],
+            ["Mobile #317 • Nov 19", "72h 49m 56s", "72h 50m 22s"],
+            ["Mobile #304 • Nov 6", "6h 56m 24s", "45h 03m 29s"],
+            ["Mobile #303 • Nov 5", "2h 23m 08s", "52h 54m 02s"]
+          ],
+          "widths": [0.4, 0.3, 0.3]
+        },
+        {
+          "type": "p",
+          "text": "Selection: merged PRs created September 5–December 3, excluding Dependabot, newest-created first, three per repository. All were merged by Mathew. First replies were Mathew’s reviews except mobile #304/#303, where peer keeini replied first. Open/abandoned work is absent. Do not infer typical latency or a maintainer response from every peer reply. [C4]"
+        },
+        {
+          "type": "h2",
+          "text": "Evidence Register • Additional Sources"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "[C6] Web docs/communities-design.md and media-s3-thumbnails-plan.md: proposed product workflow and conflicting mobile scope. Current requester direction is recorded separately.",
+            "[C7] Web .github/workflows/ci-cd.yml and package scripts; mobile .github/workflows/Native.yml and package.json. Current configured checks, not executed validation.",
+            "[C8] Web docs/design/system-design.md and mobile docs/design/mobile-design.md. Architecture/handoff artifacts; intended features require source verification.",
+            "[C9] Supplied Community Strategy.pdf and Appendix C §4: https://github.com/oss-slu/handbook_tech_lead/blob/main/C.%20Templates.md . Template blob 10512f3d4da5296947b3e63fd44e644474b98b5c.",
+            "[C10] CHAOSS: https://www.chaoss.community/kb/metric-time-to-first-response/ .",
+            "[C11] The Open Source Way: https://guidebook.theopensourceway.org/getting-started/essentials-of-building-a-community .",
+            "[C12] Omeka S official project/community entry points: https://omeka.org/s/ ."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Evidence limits: no complete user/contributor census, current sentiment study, full response population, monitored-contact confirmation or fresh operational acceptance was established. Resolve gaps through the first planned review."
+        }
+      ]
+    }
+  ]
+}

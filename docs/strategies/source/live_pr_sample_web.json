@@ -1,0 +1,72 @@
+{
+  "assessed_on": "2026-12-03",
+  "repository": "oss-slu/lrda_website",
+  "source": "Read-only GitHub connector: search_prs, fetch for PR metadata, fetch_pr_comments.",
+  "selection": {
+    "query": "is:merged created:2026-09-05..2026-12-03 -author:app/dependabot",
+    "sort": "created",
+    "order": "desc",
+    "topn": 3
+  },
+  "method": {
+    "first_response": "Earliest observed comment or submitted review by a human account other than author; exclude [bot] handles.",
+    "durations": "Elapsed UTC seconds from PR created_at to first other-human response, and separately to merged_at.",
+    "missing_values": "null denotes no observed qualifying response, never zero.",
+    "limitations": [
+      "Three recent-created merged PRs per repository; nonrandom and merged-only; cannot establish complete response population or typical latency.",
+      "Human-account attribution does not establish unaided human authorship.",
+      "Peer contributor comments qualify as other-human responses; they are not automatically maintainer responses.",
+      "Actual permissions and required review settings unverified."
+    ]
+  },
+  "pull_requests": [
+    {
+      "repository": "oss-slu/lrda_website",
+      "number": 407,
+      "url": "https://github.com/oss-slu/lrda_website/pull/407",
+      "title": "399 Add GitHub issue and pull request templates",
+      "author": "GGlencoe",
+      "created_at": "2026-11-22T19:39:23Z",
+      "merged_at": "2026-11-23T01:11:53Z",
+      "merged_by": "MATHEW-SHERENI",
+      "first_other_human_response_at": "2026-11-23T01:11:44Z",
+      "first_other_human_response_user": "MATHEW-SHERENI",
+      "first_other_human_response_url": "https://github.com/oss-slu/lrda_website/pull/407#pullrequestreview-6015552549",
+      "response_seconds": 19941,
+      "merge_seconds": 19950,
+      "comments_observed": 2
+    },
+    {
+      "repository": "oss-slu/lrda_website",
+      "number": 406,
+      "url": "https://github.com/oss-slu/lrda_website/pull/406",
+      "title": "398 Add Overview and Tech Stack sections to the README",
+      "author": "GGlencoe",
+      "created_at": "2026-11-22T19:04:32Z",
+      "merged_at": "2026-11-23T01:06:08Z",
+      "merged_by": "MATHEW-SHERENI",
+      "first_other_human_response_at": "2026-11-23T01:05:43Z",
+      "first_other_human_response_user": "MATHEW-SHERENI",
+      "first_other_human_response_url": "https://github.com/oss-slu/lrda_website/pull/406#pullrequestreview-6015526513",
+      "response_seconds": 21671,
+      "merge_seconds": 21696,
+      "comments_observed": 2
+    },
+    {
+      "repository": "oss-slu/lrda_website",
+      "number": 405,
+      "url": "https://github.com/oss-slu/lrda_website/pull/405",
+      "title": "403 report test coverage",
+      "author": "keeini",
+      "created_at": "2026-11-20T01:58:00Z",
+      "merged_at": "2026-11-23T01:13:24Z",
+      "merged_by": "MATHEW-SHERENI",
+      "first_other_human_response_at": "2026-11-20T06:34:23Z",
+      "first_other_human_response_user": "MATHEW-SHERENI",
+      "first_other_human_response_url": "https://github.com/oss-slu/lrda_website/pull/405#pullrequestreview-5988495456",
+      "response_seconds": 16583,
+      "merge_seconds": 256524,
+      "comments_observed": 3
+    }
+  ]
+}

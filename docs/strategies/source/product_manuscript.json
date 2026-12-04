@@ -1,0 +1,662 @@
+{
+  "filename": "Product_Strategy",
+  "title": "Product Strategy",
+  "subtitle": "Where’s Religion? | OSS-SLU",
+  "project_brand": "Where’s Religion? / OSS-SLU",
+  "date": "December 3, 2026",
+  "author": "PREPARE BY MATHEW for OSS-SLU",
+  "revision": "Version 1.0 • Web 65261b4 / Mobile f4484bc",
+  "pages": [
+    {
+      "kicker": "01 / STRATEGIC FOUNDATION",
+      "title": "Executive Summary",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Where’s Religion? is an open source platform for documenting and exploring lived religion through place-based multimedia notes. Researchers, students and instructors use a web application and a companion mobile application connected to one API. Its public site presents research, teaching and public understanding as the project’s purpose. [P1, W1]"
+        },
+        {
+          "type": "p",
+          "text": "The strategic direction is dependable field capture, intentional publication and useful exploration across two equally active release channels. This scope was confirmed by the project lead on December 3, 2026. Existing capabilities include rich-text editing, maps, tags, media, instructor review and mobile capture. Source review identifies gaps in save confirmation, cross-client content compatibility, review enforcement and media control that should shape the next releases. [P2–P7]"
+        },
+        {
+          "type": "p",
+          "text": "Prioritize shared correctness and recovery, then demonstrate a complete classroom and field workflow, then improve the measured experience. Treat web and mobile as peers with different interfaces and shared data guarantees. New features must preserve both clients’ ability to save, reopen and interpret the same note."
+        },
+        {
+          "type": "callout",
+          "title": "Document control",
+          "text": "Version 1.0 • December 3, 2026. Product owner: Adam Park. Fall team: Mathew Shereni, Tech Lead; Nolen Cowans, Garrett Glencoe and Sean Kee, Developers. Source snapshots: web/API 65261b4859e4447fd23179d181934894feff0e65; mobile f4484bc1a932110e20a73df9cf9e42627010d027. Current deployment behavior and app-store availability were not verified. [P1–P2]"
+        },
+        {
+          "type": "p",
+          "text": "Reading guide: vision (2), users (3), opportunity tree (4), learning (5), market and positioning (6), roadmap (7), architecture (8), adoption (9), metrics (10), risks and questions (11), research and handoff (12–13). Follows Appendix C §3 and the supplied rubric. [T1]"
+        }
+      ]
+    },
+    {
+      "kicker": "02 / PRODUCT VISION",
+      "title": "Product Vision",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Vision Statement"
+        },
+        {
+          "type": "p",
+          "text": "Within one to two years, researchers and learners can capture, review and share context-rich accounts of lived religion through web and mobile with confidence that their work is preserved and visible only as intended."
+        },
+        {
+          "type": "h2",
+          "text": "Mission"
+        },
+        {
+          "type": "p",
+          "text": "Connect field observation, scholarly feedback and public exploration through a shared collection of multimedia notes grounded in place and interpreted by their authors."
+        },
+        {
+          "type": "h2",
+          "text": "Problem Statement"
+        },
+        {
+          "type": "p",
+          "text": "A useful field record combines text, media, time, location and context. Moving it between a phone, a classroom review workflow and a public map should preserve its meaning and publication intent. The repository’s decision framework prioritizes reliability, classroom use and field capture, ahead of less essential additions. Current source exposes risks at the boundaries between capture, persistence and visibility. [P1, P4–P6, P10]"
+        },
+        {
+          "type": "h2",
+          "text": "Success Criteria — Proposed"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Preservation: controlled save-failure, timeout, retry and restart cases never report a confirmed save before the server acknowledges it; recoverable work remains identifiable.",
+            "Compatibility: a note created or edited on either client can be reopened on both with the agreed text, media, tags, time, location and publication state intact.",
+            "Sharing: all agreed author, student, instructor, administrator and public-access cases pass, including private feedback and required-review decisions.",
+            "Usability: at least four of five consenting participants per channel complete the representative capture/reopen task unaided and correctly explain whether their note is public.",
+            "Continuity: a web/API reviewer and a mobile reviewer can lead a coordinated release rehearsal, with backup, rollback and integration ownership recorded."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Strategic Principles"
+        },
+        {
+          "type": "p",
+          "text": "A successful save is an acknowledged state, not a toast or an uploaded attachment. Protect publication intent in the API. Use one shared contract with client-specific interaction design. Preserve manual author interpretation; the product documents observations rather than assigning beliefs to people. Use evidence and owner acceptance to decide when to expand adoption."
+        }
+      ]
+    },
+    {
+      "kicker": "03 / USER UNDERSTANDING",
+      "title": "User Research and Needs",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Target Users and User Personas"
+        },
+        {
+          "type": "p",
+          "text": "Primary users are field researchers and students creating notes, with instructors reviewing course work. Public readers explore published records. Administrators and incoming maintainers support safe operation. These personas synthesize the documented audience and code paths; they are not new interview participants. [P1–P3]"
+        },
+        {
+          "type": "table",
+          "headers": ["Persona / context", "Goal and frustration", "Product response"],
+          "rows": [
+            [
+              "Field researcher\nUses a phone or browser around observation sites.",
+              "Capture text, media and context without losing work when connectivity changes.",
+              "Clear save state, recoverable drafts, explicit location handling and reliable cross-client reopening."
+            ],
+            [
+              "Student author\nLearning through a course or research activity.",
+              "Understand draft, submission, feedback and publication; improve a note without unintended sharing.",
+              "Plain-language status, predictable review rules and an accessible editing workflow."
+            ],
+            [
+              "Instructor / reviewer\nGuides work and accepts publication decisions.",
+              "Find relevant submissions, give feedback and preserve author ownership.",
+              "Scoped review queue, controlled feedback visibility and explicit approval/return transitions."
+            ],
+            [
+              "Public reader / maintainer",
+              "Reader: explore records in context. Maintainer: evolve both clients without breaking shared behavior.",
+              "Useful map/media summaries for readers; a contract matrix, tests and release runbook for maintainers."
+            ]
+          ],
+          "widths": [0.25, 0.39, 0.36]
+        },
+        {
+          "type": "h2",
+          "text": "User Needs and Pain Points"
+        },
+        {
+          "type": "p",
+          "text": "The strongest documented priorities are stable operation, classroom use and field capture. Source review suggests friction in save failure, publication clarity, cross-client rendering and full-size media. These observations identify hypotheses and failure boundaries; they do not establish how often users experience them. [P4–P6, P10]"
+        },
+        {
+          "type": "h2",
+          "text": "Research Methods"
+        },
+        {
+          "type": "p",
+          "text": "Reviewed: project overview and public landing page, contributor/architecture guides, current source and tests, migration proposals, reported profiling and the historical team metrics report. Missing: raw user interviews, participant task records, production usage baselines and new stakeholder acceptance. The guide attributes its decision framework to a Spring strategy; that underlying document and unseen draft feedback were not independently reviewed. [P1, P6, P8–P10]"
+        }
+      ]
+    },
+    {
+      "kicker": "04 / CONTINUOUS DISCOVERY",
+      "title": "Opportunity Solution Tree",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "This reconstructed tree connects the shared product outcome to documented opportunities, solution options and proposed assumption tests. Its exact structure is a new strategic synthesis. Product Talk’s opportunity/solution distinction informs the approach. The tests shown have not been run for this document. [P1, P10, W4]"
+        },
+        {
+          "type": "image",
+          "path": "source/opportunity_tree.png",
+          "width_inches": 7.1,
+          "caption": "Figure 1. Proposed opportunity tree for two equally active release channels. Existing interfaces and server drafts are distinct from proposed recovery and enforcement improvements."
+        },
+        {
+          "type": "h2",
+          "text": "How to Choose the Next Opportunity"
+        },
+        {
+          "type": "p",
+          "text": "A faster capture form cannot deliver value if a failed request appears successful or its content is not rendered by the other client. A polished review queue cannot preserve publication intent when the server accepts an unintended state transition. Start with the boundary that most threatens a complete user journey, then test a small change before expanding the feature. [P4–P6]"
+        },
+        {
+          "type": "h2",
+          "text": "Continuous Discovery Rhythm"
+        },
+        {
+          "type": "p",
+          "text": "Propose one product-owner review each two-week sprint, one observed field-capture task per channel when participants are available, and a classroom workflow review at agreed milestones. Record role, date, consent, observation, interpretation, confidence and the resulting decision. Update the tree and retain the evidence that would change the selected solution. Publish sanitized findings rather than private field notes or participant details."
+        }
+      ]
+    },
+    {
+      "kicker": "05 / LEARNING AND ALIGNMENT",
+      "title": "Experimental Learnings and Stakeholder Alignment",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "What Has Been Learned"
+        },
+        {
+          "type": "table",
+          "headers": ["Evidence / activity", "What it supports", "Strategic consequence"],
+          "rows": [
+            [
+              "Repository decision framework. [P1, P10]",
+              "Reliability, classroom adoption and field capture are explicit priorities attributed to earlier product work. Raw research was not supplied.",
+              "Use these priorities as a documented starting point, then validate them through current task observation and owner review."
+            ],
+            [
+              "Reported browser profiling. [P6]",
+              "The media plan reports repeated decoding of full-resolution images and proposes thumbnails. This trace was not reproduced in this task.",
+              "Measure comparable pages before/after a thumbnail prototype; preserve originals while testing lower-cost previews."
+            ],
+            [
+              "Current source and checked-in tests. [P4–P8]",
+              "Privacy checks and coverage configuration exist. Save-state timing, rich-text compatibility, review transitions and media boundaries still need integrated evidence.",
+              "Use synthetic round-trip and failure cases; passing helpers or coverage floors cannot establish the entire research workflow."
+            ],
+            [
+              "Historical November 2 team report. [P10]",
+              "Web and mobile integration throughput differ by work mix and small sample. Merge time is not first-response time or user value.",
+              "Plan coordinated releases and examine waiting causes without ranking individual contributors."
+            ]
+          ],
+          "widths": [0.24, 0.39, 0.37]
+        },
+        {
+          "type": "h2",
+          "text": "Next Assumption Tests — Proposed"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Capture/reopen: five consenting participants per channel create a synthetic note, attach media, interrupt connectivity and reopen it on the other client. Capture completion, recoverability and misunderstood save states.",
+            "Review: exercise student, assigned instructor, unrelated user, administrator and public requests. Verify exactly which content, feedback and state transitions each role may access.",
+            "Media: compare original and preview loads under an agreed device/network setup; test upload authorization, rejected files, partial failure and legacy URL compatibility on both clients."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Stakeholder Alignment"
+        },
+        {
+          "type": "p",
+          "text": "Adam Park confirms product priorities and workflow acceptance with appropriate research/teaching stakeholders. Maintainers own feasibility and release evidence; authors and instructors inform publication and feedback expectations. The lead’s December 3 scope decision keeps both channels active and supersedes a conflicting media-plan assumption. Other proposed policies and targets still require acceptance."
+        }
+      ]
+    },
+    {
+      "kicker": "06 / MARKET AND POSITIONING",
+      "title": "Market and Competitive Analysis",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Existing Solutions"
+        },
+        {
+          "type": "table",
+          "headers": ["Alternative", "Strength / fit question", "Product implication"],
+          "rows": [
+            [
+              "Separate notebooks, media folders and maps",
+              "Flexible tools are a reasonable baseline; actual use and coordination effort for specific users were not measured.",
+              "Observe the real workflow before claiming replacement savings. Preserve export and clear ownership of research records."
+            ],
+            [
+              "KoboToolbox",
+              "Official documentation describes form-based collection, media/GPS fields and offline web/mobile collection. Its fit to this scholarly note/review journey was not tested. [W2]",
+              "Benchmark field reliability and recovery. Custom development must justify its value beyond capabilities available in established collection tools."
+            ],
+            [
+              "Omeka S",
+              "Official materials describe cultural-heritage publishing, resource description and extensible mapping/collection modules. Hands-on fit was not evaluated. [W3]",
+              "Compare curatorial/publication needs and integration cost. Keep claims about a unique advantage tied to an observed teaching or capture need."
+            ]
+          ],
+          "widths": [0.2, 0.43, 0.37]
+        },
+        {
+          "type": "h2",
+          "text": "Market Opportunity"
+        },
+        {
+          "type": "p",
+          "text": "The immediate opportunity is a coherent research-and-teaching workflow linking observation, instructor feedback and public exploration. The project already has an accessible public website and a documented institutional setting. This does not establish current course adoption, active researchers, mobile distribution or market size. A supported course/research cohort is the next useful unit of adoption evidence. [P1, W1]"
+        },
+        {
+          "type": "h2",
+          "text": "Product Positioning — Value Proposition"
+        },
+        {
+          "type": "p",
+          "text": "For researchers, learners and instructors documenting lived religion, Where’s Religion? connects multimedia field notes, place-based exploration and scholarly review across web and mobile. Its proposed advantage is continuity between capture, learning and contextual public sharing, supported by an open source institutional partnership. The strategy must demonstrate that fit while accounting for the cost of two clients and a shared service."
+        },
+        {
+          "type": "h2",
+          "text": "Key Features and Benefits"
+        },
+        {
+          "type": "p",
+          "text": "Rich notes preserve interpretation; photos/audio/video capture context; maps and tags support exploration; instructor queues and comments support learning; mobile capture supports work away from a desk. These capabilities exist to different degrees in the current clients. Their benefits depend on confirmed persistence, compatibility and appropriate publication rules, rather than the number of available controls. [P3–P7]"
+        }
+      ]
+    },
+    {
+      "kicker": "07 / PRODUCT DIRECTION",
+      "title": "Product Roadmap",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Current Release — Launch Sprint / Sprint 7 Review"
+        },
+        {
+          "type": "p",
+          "text": "Theme: dependable continuation of an existing product. Web provides note editing, a map, published-record browsing and instructor review. Mobile provides field capture, a library and map using the shared API. Core privacy checks, session authentication, unit/API tests and release configurations exist. Offline recovery, controlled media migration and the proposed community review model remain incomplete or planned. [P3–P9]"
+        },
+        {
+          "type": "h2",
+          "text": "Next Release — Proposed, Days 1–30 After Accepted Handoff"
+        },
+        {
+          "type": "p",
+          "text": "Theme: one reliable note lifecycle across two clients. Define a shared text/JSON, media, location and publication contract; correct save-success timing and recovery; enforce the agreed review/comment rules in the API. Add a synthetic mobile-to-web-to-mobile acceptance journey and failure cases. The pair of release candidates proceeds only when core preservation and visibility cases pass."
+        },
+        {
+          "type": "h2",
+          "text": "Future — Proposed, Days 31–90"
+        },
+        {
+          "type": "table",
+          "headers": ["Window / owner", "Outcome", "Evidence to proceed"],
+          "rows": [
+            [
+              "Days 31–60\nAPI/media owner + both client reviewers",
+              "Introduce the accepted authenticated media/thumbnail path in both channels, with inventory, migration and fallback checks; observe field/classroom tasks.",
+              "Explicit access policy, legacy compatibility, clear upload outcomes and recorded parity results."
+            ],
+            [
+              "Days 61–90\nProduct owner + maintainer group",
+              "Improve measured capture/review friction; pilot durable recovery; assess whether proposed product communities solve a validated collaboration need.",
+              "Task results, manageable support, migration/recovery evidence and accepted ownership."
+            ]
+          ],
+          "widths": [0.23, 0.44, 0.33]
+        },
+        {
+          "type": "h2",
+          "text": "Not on Roadmap (and Why)"
+        },
+        {
+          "type": "p",
+          "text": "A wholesale framework rewrite, broad new platforms, automated inference of people’s religious beliefs and major analytics expansion exceed the immediate preservation/review need. The proposed community ownership/moderation model requires policy and migration discovery before commitment. Compliance or grant-readiness claims need specific evidence. Web and mobile remain active; scope reductions should concern features and release size, with both channels preserving the agreed contract."
+        },
+        {
+          "type": "callout",
+          "title": "Prioritization and capacity",
+          "text": "Protect preservation and intended visibility first; then classroom and field-task success; then measured exploration and institutional needs. Rank work by frequency, effect, evidence confidence and maintenance cost. The 90-day plan assumes assigned development capacity beyond community-support hours. Record what would change each decision."
+        }
+      ]
+    },
+    {
+      "kicker": "08 / TECHNICAL FOUNDATION",
+      "title": "Technical Approach",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Architecture Overview"
+        },
+        {
+          "type": "p",
+          "text": "A TanStack Start/React web app and an Expo/React Native mobile app share a Hono API, Better Auth sessions and PostgreSQL accessed through Drizzle. The web monorepo also contains shared Zod schemas and documentation. Mobile maintains its own models and serializers. Media uploads still use the RERUM proxy. Deployment files describe web delivery through Cloudflare and API/database operation on AWS. [P3, P5–P9]"
+        },
+        {
+          "type": "table",
+          "headers": ["Choice / constraint", "User value", "Trade-off and direction"],
+          "rows": [
+            [
+              "One API, two client interfaces",
+              "Shared records can connect field capture and desktop review.",
+              "Hand-maintained mobile representations can drift. Require contract and round-trip checks; use shared schemas or generated types where feasible."
+            ],
+            [
+              "Web rich JSON + mobile HTML representation",
+              "Supports structured web editing and a native editor.",
+              "Mobile omits textJson, while a web detail view depends on it; existing web JSON can also become stale after mobile edits. Reproduce and agree one canonical content strategy."
+            ],
+            [
+              "Cookie and mobile session paths",
+              "Supports browser and native authentication with a shared identity service.",
+              "Token storage, origin rules, refresh and version compatibility need checks against the released API; package alignment alone is insufficient."
+            ],
+            [
+              "Direct media uploads + external storage",
+              "Avoids sending large files through the note API.",
+              "Upload and note persistence are separate; public object URLs may outlive note access. An authenticated replacement needs ownership, access and migration rules for both clients."
+            ]
+          ],
+          "widths": [0.25, 0.33, 0.42]
+        },
+        {
+          "type": "h2",
+          "text": "Technical Constraints"
+        },
+        {
+          "type": "p",
+          "text": "Mobile editor state is not a durable offline queue; a server draft requires a successful request. Coordinates pass through coercion that drops valid zero values; location tests must distinguish missing data from the equator/prime meridian. Note/media writes are separate database operations. Build/runtime, database and device environments must be recorded for cross-client acceptance. [P4–P5]"
+        },
+        {
+          "type": "h2",
+          "text": "Technical Risks and Trade-offs"
+        },
+        {
+          "type": "p",
+          "text": "The S3/presigned-upload/thumbnail plan is a proposed design; an older R2 plan also exists. Choose and record one approach with the owner. The current implementation has neither a registered replacement media endpoint nor a finished product-communities schema. Durable recovery, explicit review states and controlled storage add operational work; introduce them through small, tested migrations rather than assuming a diagram is deployed behavior. [P6, P9]"
+        }
+      ]
+    },
+    {
+      "kicker": "09 / IMPLEMENTATION REALITY",
+      "title": "Go-to-Market and Adoption",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Launch Plan"
+        },
+        {
+          "type": "p",
+          "text": "Use coordinated improvement releases for an existing public-facing product. Agree an instructional or research cohort with the product owner, identify supported web browsers and mobile builds, and define a support contact. Treat both channels as active even when a feature is specific to one interface. Public browsing and a source repository do not establish a verified mobile distribution channel or a complete production workflow."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Prepare: define shared content, review, media and location behavior; capture the real teaching/field baseline; inventory database/media and identity ownership; agree privacy and recovery expectations.",
+            "Rehearse: create on each client, reopen and edit on the other, submit/return/approve where supported, and inspect author/reviewer/public views. Interrupt saves/uploads and restore a session using synthetic content.",
+            "Pilot: propose two weeks with five consenting participants per channel, including instructor review where available. Record completion, content discrepancies, misunderstood publication and support effort.",
+            "Expand: product and operational owners accept the results, both release channels satisfy critical cases and the maintainer group accepts support. Otherwise narrow the release and keep defects visible."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "User Onboarding"
+        },
+        {
+          "type": "p",
+          "text": "Provide short author and instructor guides explaining saved versus pending work, draft versus public, media access and the current review workflow. Native onboarding should explain permissions, connectivity and recovery without requiring users to know the storage architecture. Verify keyboard, phone layout, screen-reader labels, Android/iOS navigation and clear errors through representative tasks. Avoid promises of offline preservation until demonstrated."
+        },
+        {
+          "type": "h2",
+          "text": "Migration and Operational Readiness"
+        },
+        {
+          "type": "p",
+          "text": "Inventory media references before changing storage, preserve originals and verify copied records with an agreed sample and reconciliation log. Rehearse coordinated PostgreSQL/media recovery in isolation. Test old and new clients against the target API and define rollback limits for schema/content changes. Confirm real build signing, distribution, domains, accounts and incident ownership with their authorized custodians. [P6, P9]"
+        },
+        {
+          "type": "h2",
+          "text": "Adoption Trade-off"
+        },
+        {
+          "type": "p",
+          "text": "Classroom adoption is a documented strategic opportunity, but no current course count or retention baseline was established. Measure a complete learning/capture cycle before broad promotion. A small supported cohort can reveal whether the shared workflow helps, without turning publication volume into a proxy for research quality."
+        }
+      ]
+    },
+    {
+      "kicker": "10 / OUTCOME MEASUREMENT",
+      "title": "Go-to-Market and Adoption — Success Metrics",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No current product baseline or measured adoption improvement was established. Thresholds below are proposed pilot targets requiring owner acceptance. Measure web and mobile separately, then inspect shared-record consistency; aggregate counts alone can hide a failing release channel."
+        },
+        {
+          "type": "table",
+          "headers": ["Metric / definition", "Baseline and proposed target", "Owner / cadence"],
+          "rows": [
+            [
+              "Capture/reopen success\nParticipant completes the representative task unaided and understands save state.",
+              "Unknown. At least four of five consenting participants per channel succeed; report sample size, retries and errors.",
+              "Product lead; each pilot round."
+            ],
+            [
+              "Cross-client fidelity\nSynthetic record preserves agreed text, media, tags, time, location and state.",
+              "Code-level gaps identified; no executed baseline. All critical web→mobile→web and mobile→web→mobile cases pass.",
+              "Client reviewers + API owner; each release."
+            ],
+            [
+              "Publication/feedback scope\nDefined student, instructor, unrelated-user, administrator and public cases.",
+              "Require all agreed critical cases to pass, including review bypass and feedback exposure; any failure blocks broader rollout.",
+              "API reviewer + product owner; each release."
+            ],
+            [
+              "Failure recovery\nOffline/timeout/restart/partial-upload tests preserve identifiable work and truthful status.",
+              "Unknown. No false confirmed-save indication in the controlled suite; failures visible and recovery documented.",
+              "Both client reviewers; each release."
+            ],
+            [
+              "Media performance / compatibility\nComparable preview load and legacy access under a recorded device/network setup.",
+              "Reported profiling exists; fresh baseline absent. Set improvement target after measurement; preserve agreed original access and migration checks.",
+              "Media owner; before/after prototype."
+            ],
+            [
+              "Review usefulness / support effort\nTime to a completed review cycle, author understanding and support requests.",
+              "Unknown. Establish a two-week cohort baseline before numerical improvement commitments; feedback quality is not inferred from speed.",
+              "Owner + instructor liaison; sprint review."
+            ]
+          ],
+          "widths": [0.28, 0.49, 0.23]
+        },
+        {
+          "type": "h2",
+          "text": "Interpretation and Decisions"
+        },
+        {
+          "type": "p",
+          "text": "Use minimal, consented operational information and sanitized public summaries. A faster interface cannot justify lost content or unintended visibility. Review each sprint: continue, narrow, revise or stop. If one channel fails a shared-record case, correct the contract before expanding features. Track retention and publication usefulness over a suitable period rather than inventing results from commit activity."
+        }
+      ]
+    },
+    {
+      "kicker": "11 / RISKS AND DECISIONS",
+      "title": "Risks and Mitigation",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Impact and probability are qualitative planning judgments from source review, not incident rates or independent security certification."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Risk / impact / probability",
+            "Mitigation and acceptance evidence",
+            "Proposed owner"
+          ],
+          "rows": [
+            [
+              "False save or incompatible content\nHigh / High",
+              "Acknowledge success after persistence; agree text/JSON representation; exercise partial saves, retries and two-way reopening with synthetic notes. [P4–P5]",
+              "Both client reviewers + API lead"
+            ],
+            [
+              "Unintended publication or feedback exposure\nHigh / High",
+              "Define role/state transitions and comment scope; enforce them server-side; verify student/assigned-reviewer/public cases. Existing owner/privacy checks remain valuable. [P4, P7]",
+              "API maintainer + product owner"
+            ],
+            [
+              "Insecure or orphaned media\nHigh / High",
+              "Replace the unauthenticated path with an accepted two-client design; define object access, orphan cleanup and migration/rollback evidence. [P6]",
+              "Media/infrastructure owner"
+            ],
+            [
+              "Location or participant-context disclosure\nHigh / Medium",
+              "Define author controls and public-location precision with appropriate stakeholders; test missing and valid-zero coordinates. Do not infer beliefs from a mapped record. [P5]",
+              "Product owner + client reviewers"
+            ],
+            [
+              "Deployment/version/recovery drift\nHigh / Medium",
+              "Pin release identities, test sessions/content across both builds and API, rehearse isolated restore and confirm operational owners. [P8–P9]",
+              "Release coordinator"
+            ],
+            [
+              "Insufficient support or weak adoption\nHigh / Medium",
+              "Bound the cohort, appoint reviewers/backups and collect task evidence. Reduce release size when support capacity falls.",
+              "Tech Lead + OSS-SLU"
+            ]
+          ],
+          "widths": [0.29, 0.51, 0.2]
+        },
+        {
+          "type": "h2",
+          "text": "Open Questions"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Owner and instructors: which draft, submission, approval, author-edit and feedback rules are intended? Can published edits require re-review, and who may delete or modify student work?",
+            "Owner and infrastructure custodians: how should unpublished media be protected, which storage plan is accepted, and how are legacy objects, copies and orphaned uploads handled?",
+            "Owner and release team: which web/mobile builds, distribution channels, support windows and recovery responsibilities are accepted?",
+            "Product lead: what direct participant evidence and draft feedback can be added to confirm priorities and replace unknown baselines?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The channel question is resolved: both web and mobile are active. Record remaining decisions with owners, dates and release implications before widening the affected workflow."
+        }
+      ]
+    },
+    {
+      "kicker": "12 / APPENDIX",
+      "title": "Appendix — Research Data and Decision Log",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Research Data and Source Basis"
+        },
+        {
+          "type": "p",
+          "text": "W denotes oss-slu/lrda_website at 65261b4859e4447fd23179d181934894feff0e65. M denotes oss-slu/lrda_mobile at f4484bc1a932110e20a73df9cf9e42627010d027. Both remote main revisions were checked on December 3, 2026. Source paths below are relative to the indicated repository; application tests were inspected but not executed for this documentation task."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "[P1] W: README.md; packages/docs/guide/introduction.md; docs/pages.md; docs/instructor-student-workflow.md. Product purpose, audiences and documented priority framework.",
+            "[P2] W and M: CONTRIBUTORS.md and CODEOWNERS. Session scope clarification, December 3: web and mobile are equally active release channels. This is direction for this strategy, not a claim of current app-store availability.",
+            "[P3] W: packages/api/src/db/schema.ts, auth.ts and index.ts; packages/shared/src/schemas/note.ts. M: package.json; lib/stores/; lib/query/; docs/design/mobile-design.md. Architecture and shared-contract boundaries.",
+            "[P4] W: packages/api/src/routes/notes.ts and comments.ts; packages/web/src/components/NoteEditor/NoteEditor.tsx and NoteDetail.tsx. Ownership/review/comments, separate persistence writes and JSON rendering.",
+            "[P5] M: lib/utils/api_calls.ts and data_conversion.ts; lib/screens/AddNoteScreen.tsx; lib/hooks/useNoteLocation.ts; lib/stores/authStore.ts. Save timing, serialization, location and session behavior."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Decision Log — Proposed December 3, 2026"
+        },
+        {
+          "type": "table",
+          "headers": ["Decision", "Rationale / revisit condition"],
+          "rows": [
+            [
+              "D1: Two equally active release channels",
+              "Explicit lead direction; supersedes mobile retirement/out-of-scope language in a media plan. Revisit only through a new accepted scope decision."
+            ],
+            [
+              "D2: Shared preservation/review contract first",
+              "A record must retain meaning and intended visibility across clients. Revisit after critical two-way/failure cases pass."
+            ],
+            [
+              "D3: One accepted media migration for both clients",
+              "Conflicting proposals and separate upload/persistence paths require a clear owner and compatibility plan. Revisit with prototype and operational evidence."
+            ],
+            [
+              "D4: Product communities remain discovery work",
+              "A target design exists, but policy/schema migration is incomplete. Revisit after the current review workflow and collaboration need are validated."
+            ]
+          ],
+          "widths": [0.38, 0.62]
+        }
+      ]
+    },
+    {
+      "kicker": "13 / APPENDIX",
+      "title": "Appendix — Sources and Handoff Guidance",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Technical and External Sources"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "[P6] W: packages/web/src/utils/s3_proxy.ts; docs/media-s3-thumbnails-plan.md; docs/r2-migration-plan.md; docs/communities-design.md. M: lib/utils/S3_proxy.ts. Current uploads and proposed replacements; profiling is a reported trace.",
+            "[P7] W: packages/api/src/middleware/auth.ts, auth.ts, routes/users.ts and security tests. Current private-note, public-user and privilege safeguards do not prove complete review enforcement.",
+            "[P8] W: .github/workflows/ci-cd.yml; packages/{web,api}/vitest.config.ts. M: .github/workflows/Native.yml, package.json, __tests__/ and .maestro/. Coverage floors/configuration are not fresh test results; browser E2E is omitted from current web CI.",
+            "[P9] W: docs/design/system-design.md; infrastructure/; deployment workflows; scripts/backup-db.sh. M: docs/design/mobile-design.md and release configuration. Plans and scripts do not establish deployed configuration or recovery success.",
+            "[P10] Team Metric Report DPG.docx, November 2, 2026, local course report: historical provisional web/mobile throughput and merge time. W: packages/docs/guide/introduction.md attributes its priority framework to an earlier Spring strategy.",
+            "[W1] Official project site: https://wheresreligion.org/ (accessed December 3, 2026). Public landing-page content was readable; authenticated flows were not tested.",
+            "[W2] KoboToolbox, Introduction: https://support.kobotoolbox.org/welcome.html . [W3] Omeka S: https://omeka.org/s/ . Official descriptions accessed December 3; fit comparisons are inferences, not trials.",
+            "[W4] Product Talk, Discovering Solutions: https://www.producttalk.org/discovering-solutions/ (accessed December 3, 2026).",
+            "[T1] Supplied Product Strategy.pdf and Appendix C §3: https://github.com/oss-slu/handbook_tech_lead/blob/main/C.%20Templates.md . Template blob 10512f3d4da5296947b3e63fd44e644474b98b5c."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Future Tech Lead — First Actions"
+        },
+        {
+          "type": "p",
+          "text": "Refresh the two release SHAs, agree the canonical note/review/media contract with the owner and assign one reviewer per client plus API coverage. Run the relevant web unit/API checks and mobile Jest/type checks; record environment, failures and skipped cases. Current web coverage floors are configured safeguards, not a readiness score. Include the omitted browser/device journeys in the release evidence."
+        },
+        {
+          "type": "p",
+          "text": "Demonstrate cross-client creation/reopening, a review cycle, an interrupted upload/save and isolated recovery before accepting the handoff. Record database, media, domain, identity, native-signing and distribution custodians privately. The companion Community Strategy defines review coverage and succession. Preserve known limitations and the next participant/owner review date."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "kicker": "COMMUNITY STRATEGY / COVER NOTE",
+  "title": "Community Strategy — Cover Note",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "December 3, 2026 • Where’s Religion? / OSS-SLU • Version 1.0"
+    },
+    {
+      "type": "p",
+      "text": "This strategy turns the current contribution, ownership, design and review evidence into one plan for the web, mobile and shared API community. It follows the supplied rubric and Appendix C §4. The requester explicitly confirmed both web and mobile as equally active release channels."
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Adds a contributor journey, supported non-code pathways, proposed response coverage, a 90-day execution plan and an operational handoff rehearsal across both channels.",
+        "Uses reproducible Git counts and a bounded live PR sample while distinguishing aliases, bot names, peer replies, maintainer responses and creation-to-merge time.",
+        "Addresses actual documentation differences: old contact references, inconsistent CI descriptions, missing mobile-specific contribution/policy links and a media plan that incorrectly excludes mobile from the confirmed scope."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Historical sprint reports and source artifacts show work on client-facing content, onboarding, coverage and Android behavior. They do not establish a new user survey, measured retention or complete community health. No standalone earlier Community Strategy draft, its review feedback or completed Community Building Checkpoint reflection was supplied. Confirm owner commitments, reporting coverage and stakeholder acceptance before treating proposed targets as commitments."
+    }
+  ]
+}

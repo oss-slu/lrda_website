@@ -1,0 +1,72 @@
+{
+  "assessed_on": "2026-12-03",
+  "repository": "oss-slu/lrda_mobile",
+  "source": "Read-only GitHub connector: search_prs, fetch for PR metadata, fetch_pr_comments.",
+  "selection": {
+    "query": "is:merged created:2026-09-05..2026-12-03 -author:app/dependabot",
+    "sort": "created",
+    "order": "desc",
+    "topn": 3
+  },
+  "method": {
+    "first_response": "Earliest observed comment or submitted review by a human account other than author; exclude [bot] handles.",
+    "durations": "Elapsed UTC seconds from PR created_at to first other-human response, and separately to merged_at.",
+    "missing_values": "null denotes no observed qualifying response, never zero.",
+    "limitations": [
+      "Three recent-created merged PRs per repository; nonrandom and merged-only; cannot establish complete response population or typical latency.",
+      "Human-account attribution does not establish unaided human authorship.",
+      "Peer contributor comments qualify as other-human responses; they are not automatically maintainer responses.",
+      "Actual permissions and required review settings unverified."
+    ]
+  },
+  "pull_requests": [
+    {
+      "repository": "oss-slu/lrda_mobile",
+      "number": 317,
+      "url": "https://github.com/oss-slu/lrda_mobile/pull/317",
+      "title": "Fix: Better auth ver mismatch causing CI typecheck failure",
+      "author": "keeini",
+      "created_at": "2026-11-20T00:26:59Z",
+      "merged_at": "2026-11-23T01:17:21Z",
+      "merged_by": "MATHEW-SHERENI",
+      "first_other_human_response_at": "2026-11-23T01:16:55Z",
+      "first_other_human_response_user": "MATHEW-SHERENI",
+      "first_other_human_response_url": "https://github.com/oss-slu/lrda_mobile/pull/317#pullrequestreview-6015576147",
+      "response_seconds": 262196,
+      "merge_seconds": 262222,
+      "comments_observed": 2
+    },
+    {
+      "repository": "oss-slu/lrda_mobile",
+      "number": 304,
+      "url": "https://github.com/oss-slu/lrda_mobile/pull/304",
+      "title": "Fix Library tutorial tip rendering under the Android navigation bar",
+      "author": "GGlencoe",
+      "created_at": "2026-11-06T07:44:45Z",
+      "merged_at": "2026-11-08T04:48:14Z",
+      "merged_by": "MATHEW-SHERENI",
+      "first_other_human_response_at": "2026-11-06T14:41:09Z",
+      "first_other_human_response_user": "keeini",
+      "first_other_human_response_url": "https://github.com/oss-slu/lrda_mobile/pull/304#issuecomment-6687462243",
+      "response_seconds": 24984,
+      "merge_seconds": 162209,
+      "comments_observed": 3
+    },
+    {
+      "repository": "oss-slu/lrda_mobile",
+      "number": 303,
+      "url": "https://github.com/oss-slu/lrda_mobile/pull/303",
+      "title": "256 Add Fall 2026 team members and refresh the team page",
+      "author": "GGlencoe",
+      "created_at": "2026-11-05T23:51:57Z",
+      "merged_at": "2026-11-08T04:45:59Z",
+      "merged_by": "MATHEW-SHERENI",
+      "first_other_human_response_at": "2026-11-06T02:15:05Z",
+      "first_other_human_response_user": "keeini",
+      "first_other_human_response_url": "https://github.com/oss-slu/lrda_mobile/pull/303#issuecomment-6675039642",
+      "response_seconds": 8588,
+      "merge_seconds": 190442,
+      "comments_observed": 3
+    }
+  ]
+}

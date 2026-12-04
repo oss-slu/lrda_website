@@ -1,0 +1,26 @@
+{
+  "kicker": "PRODUCT STRATEGY / COVER NOTE",
+  "title": "Product Strategy — Cover Note",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "December 3, 2026 • Where’s Religion? / OSS-SLU • Version 1.0"
+    },
+    {
+      "type": "p",
+      "text": "This strategy synthesizes current web/API and mobile source, project guides, design proposals and reported sprint learning using the supplied rubric and Appendix C §3. It treats web and mobile as equally active release channels, as confirmed by the project lead, and supersedes the conflicting retirement assumption in an existing media plan."
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Adds a reconstructed opportunity tree, role personas, proposed assumption tests, a 90-day roadmap and measurable acceptance evidence for complete capture/review/exploration journeys.",
+        "Separates current privacy safeguards and review interfaces from remaining server-policy, save-recovery and cross-client rich-text risks. It treats media migration and product communities as proposals rather than deployed capabilities.",
+        "Connects architecture and release decisions to user value, with shared-contract checks, controlled migration, operational ownership and a concrete maintainer handoff."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "No separate strategy-draft review comments, raw current user interviews or product baseline were supplied. The repository’s earlier strategic framework, reported profiling and historical PR metrics inform this synthesis with attribution; they are not new experimental results. Proposed policies, targets and migration choices still need acceptance by the responsible stakeholders."
+    }
+  ]
+}
